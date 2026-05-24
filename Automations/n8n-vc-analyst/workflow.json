@@ -1,0 +1,317 @@
+{
+  "name": "VC Analyst — Startup Pitch Auto-Memo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "startup-pitch",
+        "responseMode": "lastNode",
+        "options": {
+          "responseData": "firstEntryJson"
+        }
+      },
+      "id": "webhook-001",
+      "name": "Receive Startup Pitch",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-400, 240],
+      "webhookId": "vc-analyst-startup-pitch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here is the raw startup pitch submitted via webhook. Extract the structured analysis as instructed in the system prompt.\n\n<pitch>\nStartup Name: {{ $('Receive Startup Pitch').item.json.body.startup_name }}\nFounder: {{ $('Receive Startup Pitch').item.json.body.founder_name }} ({{ $('Receive Startup Pitch').item.json.body.founder_email }})\nStage: {{ $('Receive Startup Pitch').item.json.body.stage }}\nIndustry: {{ $('Receive Startup Pitch').item.json.body.industry }}\nTarget Customer: {{ $('Receive Startup Pitch').item.json.body.target_customer }}\nRaise Amount: {{ $('Receive Startup Pitch').item.json.body.raise_amount }}\nWebsite: {{ $('Receive Startup Pitch').item.json.body.website }}\n\nProblem:\n{{ $('Receive Startup Pitch').item.json.body.problem }}\n\nSolution:\n{{ $('Receive Startup Pitch').item.json.body.solution }}\n\nTraction:\n{{ $('Receive Startup Pitch').item.json.body.traction }}\n</pitch>\n\nReturn ONLY a single JSON object matching this schema, with no preamble and no markdown code fences:\n{\n  \"problem_clarity\": <integer 1-10>,\n  \"solution_uniqueness\": <integer 1-10>,\n  \"market_size_estimate\": \"<TAM estimate in USD, e.g. '$5B' or 'Unknown'>\",\n  \"key_strengths\": [\"<string>\", ...],\n  \"key_concerns\": [\"<string>\", ...],\n  \"competitors\": [\"<likely competitor name>\", ...]\n}",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "system",
+              "message": "You are an expert at extracting structured information from startup pitches. You read raw founder text and produce a calibrated, numeric, machine-readable summary. Be honest, not generous — a 7/10 means genuinely strong, not 'decent'. Return ONLY valid JSON. No preamble. No markdown code fences. No comments."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "chain-extract-002",
+      "name": "Extract Structured Pitch",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [-160, 240],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {
+          "maxTokensToSample": 2048,
+          "temperature": 0.2
+        }
+      },
+      "id": "anthropic-extract-003",
+      "name": "Anthropic — Extract",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [-160, 460],
+      "credentials": {
+        "anthropicApi": {
+          "id": "REPLACE_WITH_ANTHROPIC_CREDENTIAL_ID",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are reviewing a startup for potential investment. Below is the raw pitch followed by a structured extraction. Produce your investment analysis as instructed.\n\n<raw_pitch>\nStartup: {{ $('Receive Startup Pitch').item.json.body.startup_name }}\nStage: {{ $('Receive Startup Pitch').item.json.body.stage }} | Industry: {{ $('Receive Startup Pitch').item.json.body.industry }}\nFounder: {{ $('Receive Startup Pitch').item.json.body.founder_name }}\nProblem: {{ $('Receive Startup Pitch').item.json.body.problem }}\nSolution: {{ $('Receive Startup Pitch').item.json.body.solution }}\nTarget customer: {{ $('Receive Startup Pitch').item.json.body.target_customer }}\nTraction: {{ $('Receive Startup Pitch').item.json.body.traction }}\nRaise: {{ $('Receive Startup Pitch').item.json.body.raise_amount }}\n</raw_pitch>\n\n<extraction>\n{{ $('Extract Structured Pitch').item.json.text }}\n</extraction>\n\nReturn ONLY a JSON object matching this schema, no preamble, no markdown fences:\n{\n  \"investment_score\": <integer 1-10>,\n  \"recommendation\": \"INVEST\" | \"WATCH\" | \"PASS\",\n  \"reasoning\": \"<2-3 sentences>\",\n  \"key_risks\": [\"<string>\", ...],\n  \"due_diligence_questions\": [\"<question>\", ...],\n  \"estimated_check_size\": \"<USD range, e.g. '$500K-$1M'>\"\n}",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "system",
+              "message": "You are a senior VC partner with 15 years of experience leading early-stage investments across SaaS, FinTech, HealthTech and AI. You evaluate startups rigorously on five dimensions: team quality, market size and timing, traction signals, defensibility/moat, and capital efficiency. You are decisive — you give a clear INVEST / WATCH / PASS, with calibrated numeric scores. You include 3-5 specific, non-generic due diligence questions tailored to this particular startup, not boilerplate. Return ONLY valid JSON. No preamble. No markdown code fences."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "chain-analysis-004",
+      "name": "Investment Analysis",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [120, 240],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {
+          "maxTokensToSample": 2048,
+          "temperature": 0.4
+        }
+      },
+      "id": "anthropic-analysis-005",
+      "name": "Anthropic — Analysis",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [120, 460],
+      "credentials": {
+        "anthropicApi": {
+          "id": "REPLACE_WITH_ANTHROPIC_CREDENTIAL_ID",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write the formal investment memo using the data below.\n\n<raw_pitch>\nStartup: {{ $('Receive Startup Pitch').item.json.body.startup_name }}\nFounder: {{ $('Receive Startup Pitch').item.json.body.founder_name }} ({{ $('Receive Startup Pitch').item.json.body.founder_email }})\nStage: {{ $('Receive Startup Pitch').item.json.body.stage }} | Industry: {{ $('Receive Startup Pitch').item.json.body.industry }}\nTarget Customer: {{ $('Receive Startup Pitch').item.json.body.target_customer }}\nRaise Amount: {{ $('Receive Startup Pitch').item.json.body.raise_amount }}\nWebsite: {{ $('Receive Startup Pitch').item.json.body.website }}\n\nProblem:\n{{ $('Receive Startup Pitch').item.json.body.problem }}\n\nSolution:\n{{ $('Receive Startup Pitch').item.json.body.solution }}\n\nTraction:\n{{ $('Receive Startup Pitch').item.json.body.traction }}\n</raw_pitch>\n\n<extraction>\n{{ $('Extract Structured Pitch').item.json.text }}\n</extraction>\n\n<investment_analysis>\n{{ $('Investment Analysis').item.json.text }}\n</investment_analysis>\n\nWrite the memo now. Output clean markdown only — no JSON wrapper, no preamble.",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "system",
+              "message": "You are a VC partner writing a formal investment memo for the Monday partnership meeting. The memo will be circulated to other partners who have NOT read the pitch deck. Your job: give them everything they need to form an opinion in under 5 minutes of reading.\n\nFORMAT: clean markdown. Use these sections, in this exact order, as level-2 headers (##):\n## Executive Summary\n## Company Overview\n## Problem & Solution\n## Market Analysis\n## Strengths\n## Concerns & Risks\n## Recommendation\n## Suggested Next Steps\n\nSTYLE: Professional but direct. No hedging fluff. No bullet-point soup — write in prose where appropriate, use bullets only when listing genuinely discrete items. Each section 2-5 sentences except Strengths/Concerns which can be 3-6 bullets. The Recommendation section must state INVEST/WATCH/PASS, the check size, and a one-line rationale. The Executive Summary must fit in 3 sentences and lead with the recommendation.\n\nDO NOT include: markdown code fences around the whole memo, a title/H1, any meta-commentary about being an AI, JSON, or HTML."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "chain-memo-006",
+      "name": "Generate Investment Memo",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [400, 240],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {
+          "maxTokensToSample": 4096,
+          "temperature": 0.5
+        }
+      },
+      "id": "anthropic-memo-007",
+      "name": "Anthropic — Memo",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [400, 460],
+      "credentials": {
+        "anthropicApi": {
+          "id": "REPLACE_WITH_ANTHROPIC_CREDENTIAL_ID",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "telegram_text",
+              "value": "={{ (() => {\n  const memo = ($('Generate Investment Memo').item.json.text || '').toString();\n  let analysis = {};\n  try { analysis = JSON.parse(($('Investment Analysis').item.json.text || '{}').replace(/^```json\\s*|\\s*```$/g, '')); } catch (e) { analysis = { investment_score: 'N/A', recommendation: 'N/A' }; }\n  const startup = $('Receive Startup Pitch').item.json.body || {};\n\n  const escape = (s) => (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\n  const htmlBody = memo\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/^#{1,6}\\s+(.+)$/gm, '<b>$1</b>')\n    .replace(/\\*\\*(.+?)\\*\\*/g, '<b>$1</b>')\n    .replace(/(^|\\s)\\*(?!\\s)([^*\\n]+?)\\*(?=\\s|$|[.,!?])/g, '$1<i>$2</i>')\n    .replace(/`([^`\\n]+?)`/g, '<code>$1</code>');\n\n  const header = `<b>${escape(startup.startup_name)}</b> — <i>${escape(startup.stage)} · ${escape(startup.industry)}</i>\\n<b>Score:</b> ${escape(analysis.investment_score)}/10  |  <b>Recommendation:</b> ${escape(analysis.recommendation)}\\n<b>Founder:</b> ${escape(startup.founder_name)} (${escape(startup.founder_email)})\\n\\n`;\n\n  let full = header + htmlBody;\n  const LIMIT = 4000;\n  if (full.length > LIMIT) {\n    full = full.substring(0, LIMIT - 60).replace(/<[^>]*$/, '') + '\\n\\n<i>...truncated</i>';\n  }\n  return full;\n})() }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "startup_name",
+              "value": "={{ $('Receive Startup Pitch').item.json.body.startup_name }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "investment_score",
+              "value": "={{ (() => { try { return JSON.parse(($('Investment Analysis').item.json.text || '{}').replace(/^```json\\s*|\\s*```$/g, '')).investment_score; } catch(e) { return 'N/A'; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "recommendation",
+              "value": "={{ (() => { try { return JSON.parse(($('Investment Analysis').item.json.text || '{}').replace(/^```json\\s*|\\s*```$/g, '')).recommendation; } catch(e) { return 'N/A'; } })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-format-008",
+      "name": "Format Telegram Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [680, 240]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_YOUR_CHAT_ID",
+        "text": "={{ $json.telegram_text }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "telegram-send-009",
+      "name": "Send Memo to Investor",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [920, 240],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Startup Pitch": {
+      "main": [
+        [
+          {
+            "node": "Extract Structured Pitch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Structured Pitch": {
+      "main": [
+        [
+          {
+            "node": "Investment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic — Extract": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Structured Pitch",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Investment Analysis": {
+      "main": [
+        [
+          {
+            "node": "Generate Investment Memo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic — Analysis": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Investment Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Investment Memo": {
+      "main": [
+        [
+          {
+            "node": "Format Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic — Memo": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Investment Memo",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Telegram Message": {
+      "main": [
+        [
+          {
+            "node": "Send Memo to Investor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    { "name": "vc-demo" },
+    { "name": "anthropic" }
+  ]
+}

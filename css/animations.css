@@ -1,0 +1,58 @@
+/* MISHKAFAIM — animations.css
+   Keyframes + small CSS transitions. Heavy choreography lives in GSAP. */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1);   opacity: 1; }
+  50%      { transform: scaleY(0.4); opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(-20px); }
+  50%      { transform: translateY(20px); }
+}
+
+/* The hero image gentle float — GSAP also tweens this; CSS is the fallback
+   if GSAP fails to load. */
+.floaty { animation: floatY 4s ease-in-out infinite; }
+
+/* Page-load reveal: images enter with a clip-path wipe.
+   The `.is-revealed` class is added when the element enters viewport. */
+.reveal-img {
+  clip-path: inset(100% 0 0 0);
+  -webkit-clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.reveal-img.is-revealed {
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
+}
+
+/* When the philosophy section's lines come into view */
+.line > * {
+  transform: translateY(100%);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.philosophy__quote.is-in .line > * { transform: translateY(0); }
+.philosophy__quote.is-in .line:nth-child(2) > * { transition-delay: 0.15s; }
+.philosophy__quote.is-in .line:nth-child(3) > * { transition-delay: 0.3s; }
+
+/* Disable cursor + heavy effects when reduced motion is requested */
+@media (prefers-reduced-motion: reduce) {
+  .floaty,
+  .hero__ring,
+  .hero__scroll-line {
+    animation: none !important;
+  }
+  .hero__title .word { opacity: 1 !important; transform: none !important; }
+  .story__title span { opacity: 1 !important; transform: none !important; }
+  .reveal-img { clip-path: inset(0 0 0 0); }
+}

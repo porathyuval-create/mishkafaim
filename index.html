@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MISHKAFAIM — Premium eyewear, crafted with precision. See the world, differently." />
+  <title>MISHKAFAIM — See the world, differently.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <link rel="preload" as="image" href="images/products/Herosection.jpg" />
+  <link rel="preload" as="image" href="images/products/B.jpg" />
+  <link rel="preload" as="image" href="images/products/B-model.jpg" />
+</head>
+<body>
+
+  <!-- PAGE LOAD OVERLAY -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__half loader__half--top"></div>
+    <div class="loader__half loader__half--bottom"></div>
+    <div class="loader__logo">
+      <img src="images/logo.jpg" alt="" />
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor cursor--dot" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a class="nav__brand" href="#hero" aria-label="MISHKAFAIM home">
+      <img src="images/logo.jpg" alt="MISHKAFAIM" class="nav__logo" />
+      <span class="nav__wordmark">MISHKAFAIM</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#collection">Collection</a>
+      <a href="#story">Story</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section id="hero" class="hero">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow">EST. 2025 &nbsp;•&nbsp; PREMIUM EYEWEAR</span>
+          <h1 class="hero__title" aria-label="See the world, differently.">
+            <span class="word">See</span>
+            <span class="word">the</span>
+            <span class="word">world,</span>
+            <span class="word word--italic">differently.</span>
+          </h1>
+          <p class="hero__lede">
+            Hand-finished frames for the considered few. Five silhouettes, five sentiments — one quiet obsession with how the world looks back.
+          </p>
+          <div class="hero__cta">
+            <a href="#collection" class="btn btn--gold magnetic">Shop Collection</a>
+            <a href="#story" class="btn btn--ghost magnetic">Our Story</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <div class="hero__image-wrap hero__image-wrap--circle floaty">
+            <img src="images/products/Herosection.jpg" alt="Two models wearing MISHKAFAIM frames" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-label">SCROLL</span>
+      </div>
+    </section>
+
+    <!-- 2. STICKY HORIZONTAL SCROLL — FEATURED MODELS -->
+    <section id="collection" class="horizontal" aria-label="Featured models">
+      <div class="horizontal__counter">
+        <span class="js-counter-current">001</span>
+        <span class="horizontal__counter-sep">/</span>
+        <span>005</span>
+      </div>
+
+      <div class="horizontal__track">
+        <!-- Card 1 — Onyx -->
+        <article class="hcard" data-index="001" data-bg="cream">
+          <div class="hcard__media">
+            <img class="hcard__img hcard__img--product" src="images/products/B.jpg" alt="Benjamin Onyx — product shot" loading="lazy" />
+            <img class="hcard__img hcard__img--model"   src="images/products/B-model.jpg" alt="Model wearing Benjamin Onyx" loading="lazy" />
+          </div>
+          <div class="hcard__copy">
+            <span class="hcard__num">001</span>
+            <h2 class="hcard__name">Benjamin <span>Onyx</span></h2>
+            <p class="hcard__desc">A gloss-black acetate cat-eye. The opening note — quiet, certain, unimpeachable.</p>
+            <span class="hcard__price">€285</span>
+            <a href="#" class="hcard__link">View frame →</a>
+            <span class="hcard__muse">Worn by Our Muse</span>
+          </div>
+        </article>
+
+        <!-- Card 2 — Tortoise -->
+        <article class="hcard" data-index="002" data-bg="charcoal">
+          <div class="hcard__media">
+            <img class="hcard__img hcard__img--product" src="images/products/B2.jpg" alt="Benjamin Tortoise — product shot" loading="lazy" />
+            <img class="hcard__img hcard__img--model"   src="images/products/B2-model.jpg" alt="Model wearing Benjamin Tortoise" loading="lazy" />
+          </div>
+          <div class="hcard__copy">
+            <span class="hcard__num">002</span>
+            <h2 class="hcard__name">Benjamin <span>Tortoise</span></h2>
+            <p class="hcard__desc">The house standard. Warm shell, golden core — a timeless argument, beautifully restated.</p>
+            <span class="hcard__price">€285</span>
+            <a href="#" class="hcard__link">View frame →</a>
+            <span class="hcard__muse">Worn by Our Muse</span>
+          </div>
+        </article>
+
+        <!-- Card 3 — Slate -->
+        <article class="hcard" data-index="003" data-bg="cream">
+          <div class="hcard__media">
+            <img class="hcard__img hcard__img--product" src="images/products/B3.jpg" alt="Benjamin Slate — product shot" loading="lazy" />
+            <img class="hcard__img hcard__img--model"   src="images/products/B3-model.jpg" alt="Model wearing Benjamin Slate" loading="lazy" />
+          </div>
+          <div class="hcard__copy">
+            <span class="hcard__num">003</span>
+            <h2 class="hcard__name">Benjamin <span>Slate</span></h2>
+            <p class="hcard__desc">Matte and sculptural. A frame that refuses applause and earns it anyway.</p>
+            <span class="hcard__price">€295</span>
+            <a href="#" class="hcard__link">View frame →</a>
+            <span class="hcard__muse">Worn by Our Muse</span>
+          </div>
+        </article>
+
+        <!-- Card 4 — Mint -->
+        <article class="hcard" data-index="004" data-bg="charcoal">
+          <div class="hcard__media">
+            <img class="hcard__img hcard__img--product" src="images/products/B4.jpg" alt="Benjamin Mint — product shot" loading="lazy" />
+            <img class="hcard__img hcard__img--model"   src="images/products/B4-model.jpg" alt="Model wearing Benjamin Mint" loading="lazy" />
+          </div>
+          <div class="hcard__copy">
+            <span class="hcard__num">004</span>
+            <h2 class="hcard__name">Benjamin <span>Mint</span></h2>
+            <p class="hcard__desc">A pale, improbable green. The frame that turns the corner of a room into a moment.</p>
+            <span class="hcard__price">€295</span>
+            <a href="#" class="hcard__link">View frame →</a>
+            <span class="hcard__muse">Worn by Our Muse</span>
+          </div>
+        </article>
+
+        <!-- Card 5 — Amber -->
+        <article class="hcard" data-index="005" data-bg="cream">
+          <div class="hcard__media">
+            <img class="hcard__img hcard__img--product" src="images/products/B5.jpg" alt="Benjamin Amber — product shot" loading="lazy" />
+            <img class="hcard__img hcard__img--model"   src="images/products/B5-model.jpg" alt="Model wearing Benjamin Amber" loading="lazy" />
+          </div>
+          <div class="hcard__copy">
+            <span class="hcard__num">005</span>
+            <h2 class="hcard__name">Benjamin <span>Amber</span></h2>
+            <p class="hcard__desc">Translucent caramel — lit from within. The closing chord, soft and resonant.</p>
+            <span class="hcard__price">€285</span>
+            <a href="#" class="hcard__link">View frame →</a>
+            <span class="hcard__muse">Worn by Our Muse</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. EXPANDING IMAGE STORY -->
+    <section id="story" class="story" aria-label="Crafted with precision">
+      <div class="story__stage">
+        <div class="story__image">
+          <img class="story__img story__img--product" src="images/products/2examples.jpg" alt="Two pairs of vintage round frames" loading="lazy" />
+          <img class="story__img story__img--model story__img--model-a" src="images/products/2examples-model1.jpg" alt="Model wearing the amber pair" loading="lazy" />
+          <img class="story__img story__img--model story__img--model-b" src="images/products/2examples-model2.jpg" alt="Model wearing the blue pair" loading="lazy" />
+        </div>
+
+        <h2 class="story__title" aria-label="Crafted with precision">
+          <span>C</span><span>R</span><span>A</span><span>F</span><span>T</span><span>E</span><span>D</span>
+          <span class="story__sp"></span>
+          <span>W</span><span>I</span><span>T</span><span>H</span>
+          <span class="story__sp"></span>
+          <span>P</span><span>R</span><span>E</span><span>C</span><span>I</span><span>S</span><span>I</span><span>O</span><span>N</span>
+        </h2>
+
+        <div class="story__cards">
+          <article class="glass-card">
+            <span class="glass-card__icon" aria-hidden="true">◈</span>
+            <h3>Italian Acetate</h3>
+            <p>Plant-derived sheets cut, polished and tumbled across nine days. The patina is not applied — it emerges.</p>
+          </article>
+          <article class="glass-card">
+            <span class="glass-card__icon" aria-hidden="true">✦</span>
+            <h3>Hand-Set Hinges</h3>
+            <p>Seven-barrel hinges, set by a single artisan in Cadore. Each pair carries their initials, unseen.</p>
+          </article>
+          <article class="glass-card">
+            <span class="glass-card__icon" aria-hidden="true">◯</span>
+            <h3>Zeiss Optics</h3>
+            <p>Gradient lenses calibrated for true colour, then anti-glare hardened. The world stays warm, the eye stays still.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENTO GRID — COLLECTION PREVIEW -->
+    <section id="shop" class="bento" aria-label="The collection">
+      <header class="section-head" data-aos="fade-up">
+        <span class="eyebrow eyebrow--dark">THE COLLECTION</span>
+        <h2 class="section-title">Five frames. <em>One philosophy.</em></h2>
+      </header>
+
+      <div class="bento__grid">
+        <!-- B2 -->
+        <a href="#" class="bento__cell" data-aos="fade-up" data-aos-delay="0">
+          <div class="bento__media">
+            <img class="bento__img bento__img--product" src="images/products/B2.jpg" alt="Benjamin Tortoise" loading="lazy" />
+            <img class="bento__img bento__img--model"   src="images/products/B2-model.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bento__label">
+            <span class="bento__num">002</span>
+            <span class="bento__name">Benjamin Tortoise</span>
+          </div>
+        </a>
+
+        <!-- B — 1x1 -->
+        <a href="#" class="bento__cell" data-aos="fade-up" data-aos-delay="100">
+          <div class="bento__media">
+            <img class="bento__img bento__img--product" src="images/products/B.jpg" alt="Benjamin Onyx" loading="lazy" />
+            <img class="bento__img bento__img--model"   src="images/products/B-model.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bento__label">
+            <span class="bento__num">001</span>
+            <span class="bento__name">Benjamin Onyx</span>
+          </div>
+        </a>
+
+        <!-- B3 — 1x1 -->
+        <a href="#" class="bento__cell" data-aos="fade-up" data-aos-delay="200">
+          <div class="bento__media">
+            <img class="bento__img bento__img--product" src="images/products/B3.jpg" alt="Benjamin Slate" loading="lazy" />
+            <img class="bento__img bento__img--model"   src="images/products/B3-model.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bento__label">
+            <span class="bento__num">003</span>
+            <span class="bento__name">Benjamin Slate</span>
+          </div>
+        </a>
+
+        <!-- B4 — 1x1 -->
+        <a href="#" class="bento__cell" data-aos="fade-up" data-aos-delay="300">
+          <div class="bento__media">
+            <img class="bento__img bento__img--product" src="images/products/B4.jpg" alt="Benjamin Mint" loading="lazy" />
+            <img class="bento__img bento__img--model"   src="images/products/B4-model.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bento__label">
+            <span class="bento__num">004</span>
+            <span class="bento__name">Benjamin Mint</span>
+          </div>
+        </a>
+
+        <!-- B5 -->
+        <a href="#" class="bento__cell" data-aos="fade-up" data-aos-delay="400">
+          <div class="bento__media">
+            <img class="bento__img bento__img--product" src="images/products/B5.jpg" alt="Benjamin Amber" loading="lazy" />
+            <img class="bento__img bento__img--model"   src="images/products/B5-model.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bento__label">
+            <span class="bento__num">005</span>
+            <span class="bento__name">Benjamin Amber</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. PHILOSOPHY -->
+    <section class="philosophy" aria-label="Philosophy">
+      <blockquote class="philosophy__quote" data-aos="fade-up">
+        <p>
+          <span class="line">Eyewear is the only accessory</span>
+          <span class="line">you wear on your face.</span>
+          <span class="line line--em"><em>Make it count.</em></span>
+        </p>
+        <cite>— MISHKAFAIM</cite>
+      </blockquote>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="footer__grid">
+      <div class="footer__col footer__col--brand">
+        <img src="images/logo.jpg" alt="MISHKAFAIM" class="footer__logo" />
+        <p class="footer__tagline">Premium eyewear, hand-finished in Italy. See the world, differently.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">All frames</a></li>
+          <li><a href="#">Sunglasses</a></li>
+          <li><a href="#">Optical</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Stockists</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Connect</h4>
+        <form class="newsletter" onsubmit="event.preventDefault();">
+          <label for="nl-email" class="sr-only">Email</label>
+          <input id="nl-email" type="email" placeholder="your@email.com" required />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+        <div class="footer__social" aria-label="Social links">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M11 7c2 0 4 1.5 4 4s-2 4-4 4c-1 0-2-.5-2-1.5L8 19"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__base">
+      <span>© 2025 MISHKAFAIM. All rights reserved.</span>
+      <span class="footer__base-right">Crafted in Italy. Worn everywhere.</span>
+    </div>
+  </footer>
+
+  <!-- LIBRARIES -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- APP -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

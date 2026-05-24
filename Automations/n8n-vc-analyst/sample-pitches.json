@@ -1,0 +1,44 @@
+[
+  {
+    "_label": "STRONG — should score 8-10 (INVEST)",
+    "startup_name": "Cortex Sales",
+    "founder_name": "Maya Sherman",
+    "founder_email": "maya@cortexsales.com",
+    "stage": "Seed",
+    "industry": "AI",
+    "problem": "Mid-market B2B sales reps spend 4-6 hours a day on CRM data entry, follow-up scheduling, and meeting prep — work that has near-zero correlation with closing revenue. Sales leaders we surveyed (n=84) reported that reps actively spend less than 30% of their week in customer-facing conversations. Existing tools (Gong, Outreach, Salesloft) record and analyze calls, but none of them autonomously write back to the CRM, draft follow-ups, or trigger next-step actions. The data-entry tax kills both rep morale and forecast accuracy.",
+    "solution": "Cortex is an AI sales agent that joins every call (Zoom/Meet/Teams), produces structured CRM updates within 60 seconds of call end (deal stage, MEDDIC fields, next steps, risks), drafts personalized follow-up emails matched to each stakeholder, and auto-schedules the next meeting based on commitments made on the call. Built on Claude 4.6 with a fine-tuned routing layer for vertical-specific MEDDIC variants. Reps approve with one click; nothing writes back without rep approval. Average rep saves 11 hours/week in customer pilots.",
+    "target_customer": "Mid-market B2B SaaS companies, 50-500 sales reps, using Salesforce or HubSpot. Initial wedge: VP Sales at Series B-D companies who feel CRM hygiene pain acutely.",
+    "traction": "$680K ARR run-rate as of last month, 31 paying customers (avg $22K ACV), 156% net revenue retention over 9 months, 4.8/5 G2 rating with 47 reviews. Two customers at $80K+ ACV. Maya is repeat founder — previously sold Loomly to Synthesio for $42M in 2022. Co-founder Dan was Staff Eng at Gong leading their conversational intelligence team.",
+    "raise_amount": "$5M Seed",
+    "website": "https://cortexsales.com"
+  },
+  {
+    "_label": "MEDIOCRE — should score 4-6 (WATCH)",
+    "startup_name": "FitPal",
+    "founder_name": "Tom Avraham",
+    "founder_email": "tom@fitpal.app",
+    "stage": "Pre-seed",
+    "industry": "HealthTech",
+    "problem": "People struggle to stay consistent with fitness goals. Most gym-goers quit within 3 months of starting a new program, and existing apps like MyFitnessPal and Strong don't provide enough personalization or accountability. Users want a coach but can't afford one ($150-300/month for a personal trainer).",
+    "solution": "FitPal is an AI-powered fitness app that creates personalized workout and nutrition plans, adapts them weekly based on user progress, and provides daily check-ins via push notification. Users log workouts via voice or photo of their gym screen, and the AI gives feedback and adjusts next session. Subscription is $19/month, positioning between MyFitnessPal (free) and human coaches.",
+    "target_customer": "Adults 25-45 who go to the gym 2-4x per week and want personalization without paying for a human trainer. Initial focus on the US and UK.",
+    "traction": "Beta launched 3 months ago, 1,200 sign-ups (organic via Reddit and Instagram), 180 weekly active users, $2,400 MRR. NPS is 38. Tom is a former personal trainer with no prior tech experience; technical co-founder Sasha left last month due to a disagreement on product direction. Currently solo, hiring a contract dev shop.",
+    "raise_amount": "$500K Pre-seed",
+    "website": "https://fitpal.app"
+  },
+  {
+    "_label": "WEAK — should score 1-3 (PASS)",
+    "startup_name": "BlockChat",
+    "founder_name": "Dean Mor",
+    "founder_email": "dean@blockchat.io",
+    "stage": "Pre-seed",
+    "industry": "Other",
+    "problem": "Messaging apps like WhatsApp and Telegram are centralized and store user data on company servers. This is a privacy and censorship risk. Users want a truly decentralized, censorship-resistant chat platform where they own their messages.",
+    "solution": "BlockChat is a fully decentralized peer-to-peer messaging app built on a new proprietary L1 blockchain called BlockChain. Every message is stored on-chain, encrypted with the user's wallet key. Users pay a small fee (~$0.001) per message in our native token $CHAT. We will launch with an ICO of 500M tokens, with 20% reserved for founders. The token will appreciate as the network grows.",
+    "target_customer": "Privacy-conscious users globally. We expect to reach 1 billion users within 5 years by capturing 15% of the global messaging market.",
+    "traction": "We have a whitepaper, a logo, and a Telegram group with 240 members (mostly crypto speculators). No working product, no MVP, no users. We have not yet incorporated. Dean is a first-time founder, previously a financial advisor; no technical co-founder yet but planning to hire developers from Upwork once funded.",
+    "raise_amount": "$2M Pre-seed (in exchange for 8% equity and 5% of token supply)",
+    "website": "https://blockchat.io"
+  }
+]
